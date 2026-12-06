@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distant-ccep"
+version = "1.0.0"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy==2.0.2",
+  "scipy==1.13.1",
+  "pandas==2.3.3",
+  "scikit-learn==1.6.1",
+  "mne==1.8.0",
+  "pymef==1.4.6",
+  "matplotlib==3.9.4",
+  "nilearn==0.12.1",
+]
+
+[tool.setuptools]
+py-modules = []
