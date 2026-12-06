@@ -101,7 +101,7 @@ def panel_a(ax, fig, cax, sax=None):
     cb.set_ticks([-0.5, 0, 0.5] if lim >= 0.5 else [-0.25, 0, 0.25])
     diag = np.diag(S)
     off = S[~np.eye(n, dtype=bool)]
-    sd.add("a", "example_matrix", subject=key, n_sites=n, colour_vmin=-lim, colour_vmax=lim,
+    sd.add("a", "example_matrix", subject=key, n_sites=n, color_vmin=-lim, color_vmax=lim,
            median_diagonal_r=float(np.nanmedian(diag)),
            median_off_diagonal_r=float(np.nanmedian(off)),
            cohort_mean_diag_support=ce["mean_diag_support"],
