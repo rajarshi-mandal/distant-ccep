@@ -1,6 +1,6 @@
-# Reproducible distant cortical responses identify stimulation sites and reveal biases in connectivity prediction
+# Data leakage through shared electrode contacts inflates the apparent accuracy of models predicting brain stimulation responses
 
-Responses to single-pulse cortical stimulation far from the stimulated site are often excluded by detection thresholds. In 89 patients from two centers (74 from one), maps at contacts ≥40 mm away were reproducible after removing each contact's general responsiveness and distance (median split-half reliability 0.72; identically processed pre-stimulus maps, 0.07), largely persisted under artifact controls, and, so residualized, identified the stimulated site (median normalized rank 0.15; chance 0.5). In leave-one-site-out prediction, training sites sharing a stimulating contact with the held-out pair inflated scores, whereas similarly near sites without a shared contact barely did, and under all-contact tuning made neighbor interpolation appear better than our network propagation operator. Tuned on the contacts scored, the two were equivalent within a pre-set margin, and both beat site-invariant and distance-only baselines even with every site within 20 mm withheld. Benchmarks should exclude contact-sharing sites and tune models on the contacts scored.
+Models that predict how the brain responds to electrical stimulation are naturally tested by holding out one stimulation site and predicting it from the patient's other sites. Each site is a pair of electrode contacts, and neighboring sites often share one. In 89 patients with epilepsy, training sites that shared a contact with the held-out site inflated the scores of both models tested, whereas equally many nearby sites without a shared contact barely changed them. This leakage and the choice of tuning objective also affected which model looked better. With contact-sharing sites and every site within 20 mm removed, and both models tuned on the contacts scored, a network propagation model and a spatial interpolation differed by only 0.02 in correlation, and both beat simple baselines. Benchmarks should remove contact-sharing sites from training, tune every model on the contacts used for scoring, and report simple spatial baselines.
 
 ## Data
 
@@ -14,7 +14,7 @@ Responses to single-pulse cortical stimulation far from the stimulated site are 
 
 ## Citation
 
-Mandal, R., Puli, R., Eckstein, M. K. & Alterovitz, G. Reproducible distant cortical responses identify stimulation sites and reveal biases in connectivity prediction (2026).
+Mandal, R., Puli, R., Eckstein, M. K. & Alterovitz, G. Data leakage through shared electrode contacts inflates the apparent accuracy of models predicting brain stimulation responses (2026).
 
 ## License
 
